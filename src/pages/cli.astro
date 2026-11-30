@@ -49,12 +49,12 @@ import Footer from '../components/Footer.astro';
             <span class="cmd-desc">List all your rounds</span>
           </div>
           <pre class="terminal output"><code>ID        DATE        COURSE          HOLES  SCORE  +/-
-4d6bfd8f  2026-11-09  Pinewood Links  18     81     +9
-bafc1f6b  2026-11-02  Cedar Ridge GC  18     83     +11
-2aed5dc8  2026-10-26  Harbor Muni     18     91     +19
-7e4b754d  2026-10-19  The Meadows     18     87     +15
-688340f2  2026-10-12  Pinewood Links  18     82     +10
-a17baaf2  2026-10-05  Cedar Ridge GC  18     84     +12</code></pre>
+4d6bfd8f  2026-11-09  Pinewood Links  18     85     +13
+b62504b1  2026-11-02  Cedar Ridge GC  18     90     +18
+0e63cfdc  2026-10-26  Harbor Muni     18     83     +11
+fab56b4f  2026-10-19  The Meadows     18     82     +10
+4b85435e  2026-10-12  Pinewood Links  18     80     +8
+3fa091fc  2026-10-05  Cedar Ridge GC  18     81     +9</code></pre>
         </div>
 
         <!-- round -->
@@ -69,26 +69,26 @@ Rating: 72.1  ·  Slope: 131  ·  Par: 72
 SG benchmark: tour_pro (putting: tour_pro)
 
 HOLE  PAR  SCORE  +/-   PUTTS  FIR   GIR   SG:TEE  SG:APP  SG:ARG  SG:PUTT
-1     4    6      +2    3      Y     N     -0.10   -0.46   +0.49   -1.96
-2     4    4      E     2      N     Y     -0.24   +1.02   -       -0.77
-3     3    4      +1    2      -     N     -       -0.23   -       -0.77
-4     5    7      +2    3      Y     N     -0.26   -0.82   -0.16   -1.22
-5     4    5      +1    2      N     N     -0.33   -0.31   +0.51   -0.96
-6     4    4      E     1      Y     N     -0.02   -0.33   +0.30   +0.04
-7     3    3      E     2      -     Y     -       +0.00   -       +0.06
-8     4    4      E     1      Y     N     +0.07   -0.68   +0.24   +0.23
-9     5    5      E     2      N     Y     -0.29   +0.53   -       -0.58
-10    4    5      +1    2      N     N     -0.28   +0.04   -       -0.77
-11    3    3      E     1      -     N     -       -0.59   +0.14   +0.42
-12    4    4      E     1      Y     N     -0.30   -0.34   +0.54   +0.04
-13    5    5      E     2      N     Y     -0.22   +0.34   -0.10   -0.58
-14    4    4      E     2      Y     Y     -0.14   +0.75   -       -0.58
-15    4    4      E     1      Y     N     -0.18   -0.12   -0.22   +0.42
-16    3    3      E     1      -     N     -       -0.42   +0.04   +0.42
-17    4    5      +1    2      Y     N     +0.02   -0.50   +0.41   -0.96
-18    5    6      +1    2      Y     N     -0.18   -0.56   -0.08   -0.58
+1     4    5      +1    2      Y     N     -0.10   -0.46   -0.08   -0.39
+2     4    6      +2    2      Y     N     -0.15   -0.26   -1.19   -0.39
+3     3    4      +1    2      -     N     -       -0.51   -0.27   -0.22
+4     5    4      -1    1      N     Y     -0.52   +1.06   -       +0.00
+5     4    5      +1    2      Y     N     +0.08   -0.59   -0.45   -0.13
+6     4    4      E     1      Y     N     -0.29   +0.07   +0.16   +0.04
+7     3    5      +2    3      -     N     -       -0.51   -0.29   -1.13
+8     4    5      +1    1      N     N     -0.19   -0.59   -0.78   +0.42
+9     5    6      +1    2      N     N     -0.30   -0.50   -0.32   -0.22
+10    4    5      +1    2      N     N     -0.32   -0.34   -0.13   -0.22
+11    3    4      +1    2      -     N     -       -0.23   -0.03   -0.77
+12    4    4      E     2      N     Y     -0.11   +0.27   -       -0.22
+13    5    7      +2    2      N     N     -0.37   -1.61   +0.19   -0.77
+14    4    4      E     1      Y     N     -0.13   -0.29   +0.03   +0.42
+15    4    4      E     2      N     Y     -0.16   +0.45   -       -0.39
+16    3    3      E     1      -     N     -       -0.28   +0.32   +0.00
+17    4    5      +1    2      Y     N     -0.26   -0.64   -       -0.13
+18    5    5      E     1      Y     N     -0.18   -0.69   -0.31   +0.78
 ───   ───  ─────  ────  ─────  ───   ───   ──────  ──────  ──────  ───────
-TOT   72   81     +9    32     9/14  5/18  -2.45   -2.68   +2.10   -8.10</code></pre>
+TOT   72   85     +13   31     7/14  3/18  -3.02   -5.65   -3.15   -3.32</code></pre>
         </div>
 
         <!-- hole -->
@@ -98,17 +98,14 @@ TOT   72   81     +9    32     9/14  5/18  -2.45   -2.68   +2.10   -8.10</code><
             <span class="cmd-desc">Shot-by-shot chart for a single hole</span>
           </div>
           <p class="cmd-note">Requires shot data recorded in the mobile app. Each bar shows where the shot started relative to the hole length. When a round has elevation, you also get the net change from tee to green, an arrow per shot for uphill or downhill, and the plays-like distance in brackets (what the shot would have measured on flat ground).</p>
-          <pre class="terminal output"><code>Hole 4  Par 5  520yds  Score: 7 (+2)  Elevation: ↓49ft tee→green
+          <pre class="terminal output"><code>Hole 4  Par 5  520yds  Score: 4 (-1)  Elevation: ↑23ft tee→green
 
          0                        260                  520yds
          ────────────────────────────────────────────────────
-TEE    1 ███████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   231yds  [228yds]  FWY   Driver  ↓8ft
-APP    2 ░░░░░░░░░░░░░░░░░░░░░░░█████████████████████░░░░░░░░   214yds  [206yds]  1CUT  Driver  ↓20ft
-APP    3 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░█████░░░    56yds  [52yds]   SAND  LW  ↓11ft
-APP    4 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░    22yds  [19yds]   ROUGH GW  ↓9ft
-PUTT   5 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░●     15ft
-PUTT   6 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░●        –
-PUTT   7 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░●        –</code></pre>
+TEE    1 █████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   217yds  [220yds]  FWY   Driver  ↑8ft
+APP    2 ░░░░░░░░░░░░░░░░░░░░░█████████████████████████░░░░░░   249yds  [254yds]  SAND  Driver  ↑13ft
+APP    3 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██████    71yds  [72yds]   1CUT  SW  ↑2ft
+PUTT   4 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░●   Gimmie</code></pre>
         </div>
 
         <!-- stats -->
@@ -120,17 +117,17 @@ PUTT   7 ░░░░░░░░░░░░░░░░░░░░░░░�
           <pre class="terminal output"><code>6 rounds  ·  Last played 2026-11-09
 
 METRIC           VALUE
-Scoring average  84.7
-Average +/-      +12.7
-Putts / round    33.0
-Fairways hit     48%
-GIR              28%
-Up &amp; down        26%
+Scoring average  83.5
+Average +/-      +11.5
+Putts / round    30.5
+Fairways hit     49%
+GIR              17%
+Up &amp; down        39%
 
 PAR  HOLES  AVG SCORE
-3    24     4.00
+3    24     3.67
 4    60     4.75
-5    24     5.29</code></pre>
+5    24     5.33</code></pre>
         </div>
 
         <!-- stats id -->
@@ -144,26 +141,26 @@ PAR  HOLES  AVG SCORE
 SG benchmark: tour_pro (putting: tour_pro)
 
 METRIC                VALUE
-Score                 81 (+9)
-Putts                 32
-Fairways hit          9/14 (64%)
-GIR                   5/18 (28%)
-Up &amp; down             6/13 (46%)
-SG: Off-the-Tee       -2.45 (14 holes)
-SG: Approach          -2.68 (18 holes)
-SG: Around-the-Green  +2.10 (12 holes)
-SG: Putting           -8.10 (18 holes)
+Score                 85 (+13)
+Putts                 31
+Fairways hit          7/14 (50%)
+GIR                   3/18 (17%)
+Up &amp; down             4/15 (27%)
+SG: Off-the-Tee       -3.02 (14 holes)
+SG: Approach          -5.65 (18 holes)
+SG: Around-the-Green  -3.15 (14 holes)
+SG: Putting           -3.32 (18 holes)
 
 SCORING  COUNT
-Birdie   0
-Par      11
-Bogey    5
-Double   2
+Birdie   1
+Par      6
+Bogey    8
+Double   3
 
 PAR  HOLES  AVG SCORE
-3    4      3.25
-4    10     4.50
-5    4      5.75</code></pre>
+3    4      4.00
+4    10     4.70
+5    4      5.50</code></pre>
         </div>
 
         <!-- shots -->
@@ -177,13 +174,13 @@ PAR  HOLES  AVG SCORE
 SG benchmark: full=tour_pro  putt=tour_pro
 
 GROUP  SHOTS  RATED  GOOD%  SG TOTAL  SG/SHOT
-OTT    84     84     67%    -18.16    -0.216   ← leak
-APP    139    139    68%    -16.23    -0.117   ← leak
-ARG    87     87     0%     +3.19     +0.037
-PUTT   108    0      -      -57.62    -0.534   ← leak
-TOTAL  418    310    49%    -88.81    -0.212
+OTT    84     84     74%    -16.66    -0.198   ← leak
+APP    143    143    55%    -34.15    -0.239   ← leak
+ARG    91     91     0%     -11.07    -0.122   ← leak
+PUTT   108    0      -      -19.92    -0.184   ← leak
+TOTAL  426    318    44%    -81.81    -0.192
 
-Biggest leak: PUTT (-57.62 strokes over 108 shots, -0.534/shot)
+Biggest leak: APP (-34.15 strokes over 143 shots, -0.239/shot)
 
 GOOD% is your recorded shot-quality tag; SG is strokes gained vs the benchmark.</code></pre>
         </div>
@@ -199,17 +196,17 @@ GOOD% is your recorded shot-quality tag; SG is strokes gained vs the benchmark.<
 
 DIST         ATT  GIR  GIR%  MISSED
 &lt;30 yds      1    1    100%  0
-30-50 yds    4    4    100%  0
-50-75 yds    6    4    67%   2
-75-100 yds   12   3    25%   9
-100-125 yds  12   4    33%   8
-125-150 yds  10   3    30%   7
-150-175 yds  39   4    10%   35      ← biggest drag
-175-200 yds  22   7    32%   15
-200-225 yds  2    0    0%    2
-TOTAL        108  30   28%   78
+30-50 yds    5    5    100%  0
+50-75 yds    9    2    22%   7
+75-100 yds   7    0    0%    7
+100-125 yds  13   2    15%   11
+125-150 yds  14   2    14%   12
+150-175 yds  31   4    13%   27      ← biggest drag
+175-200 yds  25   2    8%    23
+200-225 yds  3    0    0%    3
+TOTAL        108  18   17%   90
 
-Biggest drag: 150-175 yds, 35 of 39 approaches missed the green (10% GIR).
+Biggest drag: 150-175 yds, 27 of 31 approaches missed the green (13% GIR).
 That's the distance band keeping you from the most GIRs.
 
 Your approach is the shot meant to find the green: the tee shot on a par 3, your 2nd on a par 4, your 3rd on a par 5.</code></pre>
@@ -223,20 +220,19 @@ Your approach is the shot meant to find the green: the tee shot on a par 3, your
           </div>
           <p class="cmd-note">SG per club is aggregated from shot-level data. Add <code class="inline">--json</code> to emit raw data for further analysis.</p>
           <pre class="terminal output"><code>CLUB      BRAND  SHOTS  AVG  MIN  MAX  SG TOTAL  SG/SHOT
-Driver    -      108    229  210  250  -18.75    -0.174
-3 Wood    -      2      204  197  212  -0.15     -0.075
-5 Wood    -      4      189  175  200  +1.33     +0.332
-4 Hybrid  -      11     176  160  185  +0.44     +0.040
-5 Iron    -      23     159  149  174  -6.82     -0.297
-6 Iron    -      11     154  145  163  -4.64     -0.422
-7 Iron    -      13     139  129  150  -4.00     -0.308
-8 Iron    -      6      132  122  141  +0.64     +0.106
-9 Iron    -      6      119  109  128  +0.85     +0.142
-PW        -      6      106  99   115  -2.81     -0.469
-GW        -      91     25   6    98   +4.07     +0.045
-SW        -      22     37   9    74   +0.95     +0.043
-LW        -      7      58   56   64   -2.29     -0.328
-Putter    -      0      -    -    -    -57.62    -0.534</code></pre>
+Driver    -      108    229  210  250  -16.18    -0.150
+5 Wood    -      8      187  173  201  -1.77     -0.221
+4 Hybrid  -      12     172  158  185  -4.57     -0.381
+5 Iron    -      22     163  148  176  -5.74     -0.261
+6 Iron    -      8      148  140  156  -3.26     -0.407
+7 Iron    -      13     137  129  148  -4.02     -0.309
+8 Iron    -      6      129  121  141  -1.84     -0.307
+9 Iron    -      4      118  108  129  -1.39     -0.347
+PW        -      9      104  97   114  -4.07     -0.453
+GW        -      106    24   3    99   -11.87    -0.112
+SW        -      15     47   9    81   -2.75     -0.184
+LW        -      7      59   57   64   -4.43     -0.632
+Putter    -      0      -    -    -    -19.92    -0.184</code></pre>
         </div>
 
         <!-- holes -->
@@ -249,24 +245,24 @@ Putter    -      0      -    -    -    -57.62    -0.534</code></pre>
           <pre class="terminal output"><code>Course: Pinewood Links  ·  2 rounds
 
 HOLE  PAR  RNDS  AVG +/-  FIR%  GIR%  TEE CLUB  ⚠
-1     4    2     +1.0     50%   50%   Driver
-2     4    2     +0.0     0%    100%  Driver
-3     3    2     +1.0     -     0%    5 Iron
-4     5    2     +1.5     50%   0%    Driver
-5     4    2     +0.5     50%   0%    Driver
-6     4    2     +1.0     50%   0%    Driver
-7     3    2     +0.5     -     50%   4 Hybrid
-8     4    2     +0.5     50%   0%    Driver
-9     5    2     +0.0     50%   100%  Driver
-10    4    2     +0.5     0%    50%   Driver
-11    3    2     +0.0     -     50%   7 Iron
+1     4    2     +0.5     50%   50%   Driver
+2     4    2     +2.0     50%   0%    Driver
+3     3    2     +1.0     -     50%   5 Iron
+4     5    2     -0.5     50%   50%   Driver
+5     4    2     +1.0     100%  0%    Driver
+6     4    2     +0.0     100%  0%    Driver
+7     3    2     +1.0     -     0%    4 Hybrid
+8     4    2     +0.5     0%    0%    Driver
+9     5    2     +1.0     0%    0%    Driver
+10    4    2     +0.5     50%   0%    Driver
+11    3    2     +0.5     -     0%    7 Iron
 12    4    2     +0.0     50%   50%   Driver
-13    5    2     +0.5     0%    100%  Driver
-14    4    2     +0.0     100%  50%   Driver
-15    4    2     +0.5     100%  0%    Driver
-16    3    2     +0.5     -     0%    5 Iron
-17    4    2     +1.0     50%   0%    Driver
-18    5    2     +0.5     100%  50%   Driver</code></pre>
+13    5    2     +1.0     0%    0%    Driver
+14    4    2     +0.5     50%   0%    Driver
+15    4    2     +0.0     0%    50%   Driver
+16    3    2     +0.0     -     0%    5 Iron
+17    4    2     +1.0     100%  0%    Driver
+18    5    2     +0.5     100%  0%    Driver</code></pre>
         </div>
 
         <!-- notes -->
