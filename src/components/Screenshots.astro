@@ -1,14 +1,48 @@
 ---
-const screens = [
-  { file: 'createRound.webm',   label: 'Starting a Round',      type: 'video' },
-  { file: 'home.png',           label: 'Home',                  type: 'img'   },
-  { file: 'stats.webm',         label: 'Stats',                 type: 'video' },
-  { file: 'trendsStrokesGained.webm', label: 'Strokes Gained',  type: 'video' },
-  { file: 'myBag.webm',         label: 'Whats In My Bag',       type: 'video' },
-  { file: 'trendsClubPerf-Driver.png', label: 'Driver',         type: 'img'   },
-  { file: 'trendsOffTheTee.png',  label: 'Off The Tee',        type: 'img'   },
-  { file: 'trendsPutting.webm',   label: 'Putting',            type: 'video' },
-  { file: 'trends.webm',        label: 'Trends',               type: 'video' },
+// All shots use the invented demo dataset (see .claude/skills/yips-screenshots-*).
+const app = [
+  { file: 'app-rounds-dark.png', label: 'Rounds' },
+  { file: 'app-stats-dark.png', label: 'Stats' },
+  { file: 'app-trends-dark.png', label: 'Trends' },
+  { file: 'app-strokes-gained-dark.png', label: 'Strokes Gained' },
+  { file: 'app-trends-tee-dark.png', label: 'Off The Tee' },
+  { file: 'app-trends-approach-dark.png', label: 'Approach' },
+  { file: 'app-trends-putting-dark.png', label: 'Putting' },
+  { file: 'app-club-performance-dark.png', label: 'Club Performance' },
+  { file: 'app-bag-dark.png', label: "What's In My Bag" },
+  { file: 'app-round-detail-dark.png', label: 'Round Detail' },
+];
+
+const web = [
+  { file: 'web-dashboard-desktop-dark.png', label: 'Dashboard' },
+  { file: 'web-strokes-gained-desktop-dark.png', label: 'Strokes Gained' },
+  { file: 'web-trends-desktop-dark.png', label: 'Trends' },
+  { file: 'web-bag-desktop-dark.png', label: "What's In My Bag" },
+];
+
+const cli = [
+  {
+    cmd: 'yips rounds',
+    out: `ID        DATE        COURSE          HOLES  SCORE  +/-
+4d6bfd8f  2026-11-09  Pinewood Links  18     85     +13
+b62504b1  2026-11-02  Cedar Ridge GC  18     90     +18
+0e63cfdc  2026-10-26  Harbor Muni     18     83     +11
+fab56b4f  2026-10-19  The Meadows     18     82     +10
+4b85435e  2026-10-12  Pinewood Links  18     80     +8
+3fa091fc  2026-10-05  Cedar Ridge GC  18     81     +9`,
+  },
+  {
+    cmd: 'yips stats',
+    out: `6 rounds  ·  Last played 2026-11-09
+
+METRIC           VALUE
+Scoring average  83.5
+Average +/-      +11.5
+Putts / round    30.5
+Fairways hit     49%
+GIR              17%
+Up & down        39%`,
+  },
 ];
 ---
 
@@ -16,36 +50,44 @@ const screens = [
   <div class="container">
     <p class="tag">Screenshots</p>
     <h2>See it in <em>action.</em></h2>
-    <div class="scroll-row">
-      {screens.map(s => (
-        <div class="frame">
-          <div class="screen">
-            {s.type === 'video' ? (
-              <video
-                src={`/screenshots/${s.file}`}
-                autoplay
-                muted
-                loop
-                playsinline
-                class="shot"
-                width="220"
-                height="440"
-              />
-            ) : (
-              <img
-                src={`/screenshots/${s.file}`}
-                alt={s.label}
-                width="220"
-                height="440"
-                class="shot"
-                onerror="this.parentElement.classList.add('empty')"
-              />
-            )}
-            <div class="empty-label">coming soon</div>
-          </div>
-          <p class="caption">{s.label}</p>
-        </div>
-      ))}
+
+    <div class="group" id="screens-app">
+      <h3>The app</h3>
+      <p class="blurb">Log shots on the course, see what they mean afterwards.</p>
+      <div class="scroll-row">
+        {app.map(s => (
+          <figure class="frame">
+            <img src={`/screenshots/${s.file}`} alt={`App: ${s.label}`} width="180" height="400" loading="lazy" class="phone" />
+            <figcaption>{s.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="group" id="screens-web">
+      <h3>The web app</h3>
+      <p class="blurb">The same numbers on a bigger screen. <a href="https://web.theyips.app" target="_blank" rel="noopener">Open the web app &rarr;</a></p>
+      <div class="web-grid">
+        {web.map(s => (
+          <figure>
+            <img src={`/screenshots/${s.file}`} alt={`Web app: ${s.label}`} width="720" height="450" loading="lazy" class="desktop" />
+            <figcaption>{s.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="group" id="screens-cli">
+      <h3>The CLI</h3>
+      <p class="blurb">Your stats in the terminal. <a href="/cli">See every command &rarr;</a></p>
+      <div class="cli-grid">
+        {cli.map(c => (
+          <figure>
+            <pre class="term"><code><span class="p">$</span> {c.cmd}
+{c.out}</code></pre>
+          </figure>
+        ))}
+      </div>
     </div>
   </div>
 </section>
@@ -63,6 +105,16 @@ const screens = [
 
   h2 em { color: var(--green); font-style: normal; }
 
+  .group { margin-bottom: 64px; }
+  .group:last-child { margin-bottom: 0; }
+
+  h3 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .blurb { color: var(--muted); margin-bottom: 24px; }
+  .blurb a { color: var(--green); font-weight: 600; }
+
+  figure { margin: 0; }
+  figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+
   .scroll-row {
     display: flex;
     gap: 20px;
@@ -72,26 +124,51 @@ const screens = [
     scrollbar-color: var(--border) transparent;
   }
 
-  .frame { flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
+  .frame { flex-shrink: 0; width: 180px; }
 
-  .screen {
-    width: 180px;
-    aspect-ratio: 9/18;
-    background: var(--surface2);
+  .phone {
+    display: block;
+    width: 100%;
+    height: auto;
     border: 1.5px solid var(--border);
     border-radius: 24px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
   }
 
-  .shot { width: 100%; height: 100%; object-fit: cover; }
+  .web-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
 
-  .screen:not(.empty) .empty-label { display: none; }
-  .screen.empty .shot { display: none; }
-  .empty-label { font-size: 10px; color: var(--muted2); letter-spacing: 0.06em; text-transform: uppercase; }
+  .desktop {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
 
-  .caption { font-size: 12px; color: var(--muted); text-align: center; }
+  .cli-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .term {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: auto;
+    color: var(--text);
+  }
+
+  .term .p { color: var(--green); }
+
+  @media (max-width: 800px) {
+    .web-grid, .cli-grid { grid-template-columns: 1fr; }
+  }
 </style>
