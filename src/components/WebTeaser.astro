@@ -1,0 +1,61 @@
+---
+// Homepage teaser for the web UI. Links out to web.theyips.app.
+const WEB_URL = 'https://web.theyips.app';
+---
+
+<section class="web-teaser" id="web">
+  <div class="container">
+    <p class="tag">On the web</p>
+    <h2>The same numbers,<br /><em>on a bigger screen.</em></h2>
+    <p class="copy">
+      Prefer charts to thumbs? Sign in on any browser to see your rounds,
+      strokes gained, and trends laid out on a desktop-sized dashboard.
+    </p>
+    <a href={WEB_URL} class="btn-web" target="_blank" rel="noopener">Open the web app &rarr;</a>
+    <img
+      src="/screenshots/web-dashboard-desktop-dark.png"
+      alt="The Yips web dashboard with handicap, scoring average, strokes gained by phase and recent rounds"
+      width="1440"
+      height="900"
+      loading="lazy"
+      class="shot"
+    />
+  </div>
+</section>
+
+<style>
+  .web-teaser { padding: 72px 0; border-top: 1px solid var(--border); }
+
+  h2 {
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  h2 em { color: var(--green); font-style: normal; }
+
+  .copy {
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 520px;
+    margin-bottom: 24px;
+  }
+
+  .btn-web {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 40px;
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  }
+</style>
