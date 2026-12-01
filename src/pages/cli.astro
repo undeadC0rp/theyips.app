@@ -48,9 +48,13 @@ import Footer from '../components/Footer.astro';
             <span class="cmd-name">yips rounds</span>
             <span class="cmd-desc">List all your rounds</span>
           </div>
-          <pre class="terminal output"><code>ID        DATE        COURSE            HOLES  SCORE  +/-
-a1b2c3d4  2024-11-03  Pine Valley GC    18     82     +10
-b5c6d7e8  2024-10-20  Cypress Creek CC  18     79     +7</code></pre>
+          <pre class="terminal output"><code>ID        DATE        COURSE          HOLES  SCORE  +/-
+4d6bfd8f  2026-11-09  Pinewood Links  18     85     +13
+b62504b1  2026-11-02  Cedar Ridge GC  18     90     +18
+0e63cfdc  2026-10-26  Harbor Muni     18     83     +11
+fab56b4f  2026-10-19  The Meadows     18     82     +10
+4b85435e  2026-10-12  Pinewood Links  18     80     +8
+3fa091fc  2026-10-05  Cedar Ridge GC  18     81     +9</code></pre>
         </div>
 
         <!-- round -->
@@ -60,17 +64,31 @@ b5c6d7e8  2024-10-20  Cypress Creek CC  18     79     +7</code></pre>
             <span class="cmd-desc">Hole-by-hole scorecard with strokes gained</span>
           </div>
           <p class="cmd-note">Use the short ID prefix shown in <code class="inline">yips rounds</code>. Add <code class="inline">--profile hcp_10</code> to compare against a different benchmark.</p>
-          <pre class="terminal output"><code>Pine Valley GC  ·  2024-11-03  ·  18 holes
-Rating: 74.5  ·  Slope: 142  ·  Par: 72
-SG benchmark: tour_pro (putting: scratch)
+          <pre class="terminal output"><code>Pinewood Links  ·  2026-11-09  ·  18 holes
+Rating: 72.1  ·  Slope: 131  ·  Par: 72
+SG benchmark: tour_pro (putting: tour_pro)
 
-HOLE  PAR  SCORE  +/-   PUTTS  FIR  GIR  SG:TEE  SG:APP  SG:ARG  SG:PUTT
-1     4    5      +1    2      Y    N    -       -       -       -0.78
-2     3    4      +1    2      -    N    -       -       -       -0.42
-4     4    4      E     1      Y    N    -0.21   -1.00   +0.18   +0.02
-5     4    3      -1    1      Y    Y    -0.06   +0.95   -       +0.00
-───   ───  ─────  ────  ─────  ───  ───  ──────  ──────  ──────  ───────
-TOT   72   82     +10   34     9/14 10/18 +1.20  -3.41   +0.18   -1.18</code></pre>
+HOLE  PAR  SCORE  +/-   PUTTS  FIR   GIR   SG:TEE  SG:APP  SG:ARG  SG:PUTT
+1     4    5      +1    2      Y     N     -0.10   -0.46   -0.08   -0.39
+2     4    6      +2    2      Y     N     -0.15   -0.26   -1.19   -0.39
+3     3    4      +1    2      -     N     -       -0.51   -0.27   -0.22
+4     5    4      -1    1      N     Y     -0.52   +1.06   -       +0.00
+5     4    5      +1    2      Y     N     +0.08   -0.59   -0.45   -0.13
+6     4    4      E     1      Y     N     -0.29   +0.07   +0.16   +0.04
+7     3    5      +2    3      -     N     -       -0.51   -0.29   -1.13
+8     4    5      +1    1      N     N     -0.19   -0.59   -0.78   +0.42
+9     5    6      +1    2      N     N     -0.30   -0.50   -0.32   -0.22
+10    4    5      +1    2      N     N     -0.32   -0.34   -0.13   -0.22
+11    3    4      +1    2      -     N     -       -0.23   -0.03   -0.77
+12    4    4      E     2      N     Y     -0.11   +0.27   -       -0.22
+13    5    7      +2    2      N     N     -0.37   -1.61   +0.19   -0.77
+14    4    4      E     1      Y     N     -0.13   -0.29   +0.03   +0.42
+15    4    4      E     2      N     Y     -0.16   +0.45   -       -0.39
+16    3    3      E     1      -     N     -       -0.28   +0.32   +0.00
+17    4    5      +1    2      Y     N     -0.26   -0.64   -       -0.13
+18    5    5      E     1      Y     N     -0.18   -0.69   -0.31   +0.78
+───   ───  ─────  ────  ─────  ───   ───   ──────  ──────  ──────  ───────
+TOT   72   85     +13   31     7/14  3/18  -3.02   -5.65   -3.15   -3.32</code></pre>
         </div>
 
         <!-- hole -->
@@ -79,14 +97,15 @@ TOT   72   82     +10   34     9/14 10/18 +1.20  -3.41   +0.18   -1.18</code></p
             <span class="cmd-name">yips hole &lt;id&gt; &lt;hole&gt;</span>
             <span class="cmd-desc">Shot-by-shot chart for a single hole</span>
           </div>
-          <p class="cmd-note">Requires shot data recorded in the mobile app. Each bar shows where the shot started relative to the hole length.</p>
-          <pre class="terminal output"><code>Hole 5  Par 4  350yds  Score: 3 (-1)
+          <p class="cmd-note">Requires shot data recorded in the mobile app. Each bar shows where the shot started relative to the hole length. When a round has elevation, you also get the net change from tee to green, an arrow per shot for uphill or downhill, and the plays-like distance in brackets (what the shot would have measured on flat ground).</p>
+          <pre class="terminal output"><code>Hole 4  Par 5  520yds  Score: 4 (-1)  Elevation: ↑23ft tee→green
 
-         0                        175                  350yds
+         0                        260                  520yds
          ────────────────────────────────────────────────────
-TEE    1 █████████████████████████████░░░░░░░░░░░░░░░░░░░░░  200yds   FWY
-APP    2 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░███████████████████████  155yds   FWY
-PUTT   3 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░●  Gimmie</code></pre>
+TEE    1 █████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   217yds  [220yds]  FWY   Driver  ↑8ft
+APP    2 ░░░░░░░░░░░░░░░░░░░░░█████████████████████████░░░░░░   249yds  [254yds]  SAND  Driver  ↑13ft
+APP    3 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██████    71yds  [72yds]   1CUT  SW  ↑2ft
+PUTT   4 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░●   Gimmie</code></pre>
         </div>
 
         <!-- stats -->
@@ -95,20 +114,20 @@ PUTT   3 ░░░░░░░░░░░░░░░░░░░░░░░�
             <span class="cmd-name">yips stats</span>
             <span class="cmd-desc">Aggregate stats across all rounds</span>
           </div>
-          <pre class="terminal output"><code>12 rounds  ·  Last played 2024-11-03
+          <pre class="terminal output"><code>6 rounds  ·  Last played 2026-11-09
 
 METRIC           VALUE
-Scoring average  84.2
-Average +/-      +12.2
-Putts / round    33.1
-Fairways hit     58%
-GIR              38%
-Up & down        32%
+Scoring average  83.5
+Average +/-      +11.5
+Putts / round    30.5
+Fairways hit     49%
+GIR              17%
+Up &amp; down        39%
 
 PAR  HOLES  AVG SCORE
-3    72     3.42
-4    216    4.61
-5    72     5.38</code></pre>
+3    24     3.67
+4    60     4.75
+5    24     5.33</code></pre>
         </div>
 
         <!-- stats id -->
@@ -118,25 +137,30 @@ PAR  HOLES  AVG SCORE
             <span class="cmd-desc">Full breakdown for a single round</span>
           </div>
           <p class="cmd-note"><code class="inline">yips round-stats &lt;id&gt;</code> gives the same single-round breakdown.</p>
-          <pre class="terminal output"><code>Pine Valley GC  ·  2024-11-03
-SG benchmark: tour_pro (putting: scratch)
+          <pre class="terminal output"><code>Pinewood Links  ·  2026-11-09
+SG benchmark: tour_pro (putting: tour_pro)
 
 METRIC                VALUE
-Score                 82 (+10)
-Putts                 34
-Fairways hit          9/14 (64%)
-GIR                   10/18 (56%)
-Up & down             4/8 (50%)
-SG: Off-the-Tee       +1.20 (10 holes)
-SG: Approach          -3.41 (12 holes)
-SG: Around-the-Green  +0.18 (3 holes)
-SG: Putting           -1.18 (16 holes)
+Score                 85 (+13)
+Putts                 31
+Fairways hit          7/14 (50%)
+GIR                   3/18 (17%)
+Up &amp; down             4/15 (27%)
+SG: Off-the-Tee       -3.02 (14 holes)
+SG: Approach          -5.65 (18 holes)
+SG: Around-the-Green  -3.15 (14 holes)
+SG: Putting           -3.32 (18 holes)
 
 SCORING  COUNT
-Birdie   2
-Par      8
-Bogey    6
-Double   2</code></pre>
+Birdie   1
+Par      6
+Bogey    8
+Double   3
+
+PAR  HOLES  AVG SCORE
+3    4      4.00
+4    10     4.70
+5    4      5.50</code></pre>
         </div>
 
         <!-- shots -->
@@ -146,15 +170,17 @@ Double   2</code></pre>
             <span class="cmd-desc">Per-shot strokes gained, with your good/bad tags</span>
           </div>
           <p class="cmd-note">No id gives a cross-round breakdown. Add an id for one round, <code class="inline">--hole &lt;n&gt;</code> for a single hole, <code class="inline">--by lie</code> to group by lie instead of category, or <code class="inline">--json</code> to pipe it.</p>
-          <pre class="terminal output"><code>Shots by category  ·  2 rounds
+          <pre class="terminal output"><code>Shots by category · 6 round(s)
 SG benchmark: full=tour_pro  putt=tour_pro
 
 GROUP  SHOTS  RATED  GOOD%  SG TOTAL  SG/SHOT
-OTT    2      1      100%   -0.27     -0.135
-APP    1      0      -      +0.94     +0.940
-ARG    1      0      -      +0.16     +0.160
-PUTT   4      0      -      -0.76     -0.190
-TOTAL  8      1      100%   +0.07     +0.009
+OTT    84     84     74%    -16.66    -0.198   ← leak
+APP    143    143    64%    -34.15    -0.239   ← leak
+ARG    91     91     87%    -11.07    -0.122   ← leak
+PUTT   108    0      -      -19.92    -0.184   ← leak
+TOTAL  426    318    73%    -81.81    -0.192
+
+Biggest leak: APP (-34.15 strokes over 143 shots, -0.239/shot)
 
 GOOD% is your recorded shot-quality tag; SG is strokes gained vs the benchmark.</code></pre>
         </div>
@@ -166,17 +192,24 @@ GOOD% is your recorded shot-quality tag; SG is strokes gained vs the benchmark.<
             <span class="cmd-desc">GIR hit-rate by approach distance</span>
           </div>
           <p class="cmd-note">Shows the distance bands where you lose the most greens. Add <code class="inline">--estimate</code> to fill GPS gaps from your club averages, or <code class="inline">--json</code> to pipe it.</p>
-          <pre class="terminal output"><code>GIR by regulation-approach distance  ·  12 rounds
+          <pre class="terminal output"><code>GIR by regulation-approach distance · 6 round(s)
 
 DIST         ATT  GIR  GIR%  MISSED
-75-100 yds   14   9    64%   5
-100-125 yds  22   11   50%   11
-125-150 yds  26   9    35%   17
-150-175 yds  19   5    26%   14
-175-200 yds  11   2    18%   9
-TOTAL        92   36   39%   56
+&lt;30 yds      1    1    100%  0
+30-50 yds    5    5    100%  0
+50-75 yds    9    2    22%   7
+75-100 yds   7    0    0%    7
+100-125 yds  13   2    15%   11
+125-150 yds  14   2    14%   12
+150-175 yds  31   4    13%   27      ← biggest drag
+175-200 yds  25   2    8%    23
+200-225 yds  3    0    0%    3
+TOTAL        108  18   17%   90
 
-Biggest drag: 125-150 yds, 17 of 26 approaches missed the green (35% GIR).</code></pre>
+Biggest drag: 150-175 yds, 27 of 31 approaches missed the green (13% GIR).
+That's the distance band keeping you from the most GIRs.
+
+Your approach is the shot meant to find the green: the tee shot on a par 3, your 2nd on a par 4, your 3rd on a par 5.</code></pre>
         </div>
 
         <!-- clubs -->
@@ -186,11 +219,20 @@ Biggest drag: 125-150 yds, 17 of 26 approaches missed the green (35% GIR).</code
             <span class="cmd-desc">Distance and strokes gained per club</span>
           </div>
           <p class="cmd-note">SG per club is aggregated from shot-level data. Add <code class="inline">--json</code> to emit raw data for further analysis.</p>
-          <pre class="terminal output"><code>CLUB               BRAND    SHOTS  AVG  MIN  MAX  SG TOTAL  SG/SHOT
-Driver KING LTDx   Cobra      20   264  198  328    +7.47    +0.498
-7 Wood             Cobra      10   178   40  234    +1.15    +0.128
-7i                 Takomo      5   158  140  171    -0.65    -0.325
-Putter             L.A.B.      0     -    -    -   -14.29    -0.265</code></pre>
+          <pre class="terminal output"><code>CLUB      BRAND  SHOTS  AVG  MIN  MAX  SG TOTAL  SG/SHOT
+Driver    -      108    229  210  250  -16.18    -0.150
+5 Wood    -      8      187  173  201  -1.77     -0.221
+4 Hybrid  -      12     172  158  185  -4.57     -0.381
+5 Iron    -      22     163  148  176  -5.74     -0.261
+6 Iron    -      8      148  140  156  -3.26     -0.407
+7 Iron    -      13     137  129  148  -4.02     -0.309
+8 Iron    -      6      129  121  141  -1.84     -0.307
+9 Iron    -      4      118  108  129  -1.39     -0.347
+PW        -      9      104  97   114  -4.07     -0.453
+GW        -      19     58   36   99   -1.88     -0.099
+SW        -      57     30   9    81   -4.76     -0.084
+LW        -      52     17   3    64   -12.40    -0.238
+Putter    -      0      -    -    -    -19.92    -0.184</code></pre>
         </div>
 
         <!-- holes -->
@@ -200,14 +242,27 @@ Putter             L.A.B.      0     -    -    -   -14.29    -0.265</code></pre>
             <span class="cmd-desc">Per-hole breakdown across all rounds at a course</span>
           </div>
           <p class="cmd-note">Accepts a partial, case-insensitive course name. Holes are flagged (<code class="inline">*</code>) when you're averaging +1.0 or worse and GIR is below 30% across 3+ rounds.</p>
-          <pre class="terminal output"><code>Course: Riverbend GC  ·  3 rounds
+          <pre class="terminal output"><code>Course: Pinewood Links  ·  2 rounds
 
 HOLE  PAR  RNDS  AVG +/-  FIR%  GIR%  TEE CLUB  ⚠
-1     4    3     +0.7     67%   44%   Driver
-7     4    3     +1.3     33%    0%   Driver     *
-
-* Club selection review:
-  Hole 7 (par 4) used:  Driver 3x (avg +1.3)</code></pre>
+1     4    2     +0.5     50%   50%   Driver
+2     4    2     +2.0     50%   0%    Driver
+3     3    2     +1.0     -     50%   5 Iron
+4     5    2     -0.5     50%   50%   Driver
+5     4    2     +1.0     100%  0%    Driver
+6     4    2     +0.0     100%  0%    Driver
+7     3    2     +1.0     -     0%    4 Hybrid
+8     4    2     +0.5     0%    0%    Driver
+9     5    2     +1.0     0%    0%    Driver
+10    4    2     +0.5     50%   0%    Driver
+11    3    2     +0.5     -     0%    7 Iron
+12    4    2     +0.0     50%   50%   Driver
+13    5    2     +1.0     0%    0%    Driver
+14    4    2     +0.5     50%   0%    Driver
+15    4    2     +0.0     0%    50%   Driver
+16    3    2     +0.0     -     0%    5 Iron
+17    4    2     +1.0     100%  0%    Driver
+18    5    2     +0.5     100%  0%    Driver</code></pre>
         </div>
 
         <!-- notes -->
