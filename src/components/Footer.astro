@@ -20,6 +20,10 @@ const year = new Date().getFullYear();
       <p class="center">An <a href="https://undeadcorp.com">undeadCorp</a> product</p>
       <p class="right">© {year} undeadCorp. All rights reserved.</p>
     </div>
+    <p class="credits">
+      Course maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).
+      Elevation: <a href="https://www.usgs.gov/3d-elevation-program">U.S. Geological Survey, 3D Elevation Program (3DEP)</a>.
+    </p>
   </div>
 </footer>
 
@@ -54,6 +58,15 @@ const year = new Date().getFullYear();
     gap: 16px;
     flex-wrap: wrap;
   }
+
+  .credits {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted2);
+  }
+
+  .credits a { color: var(--muted); text-decoration: underline; }
+  .credits a:hover { color: var(--green); }
 
   .left { display: flex; align-items: baseline; gap: 3px; font-weight: 700; }
   .logo-the { color: var(--muted2); font-weight: 400; font-size: 12px; }
